@@ -1,114 +1,175 @@
-# NutriVision AI 🥗
+# 🥗 NutriVision AI – AI-Powered Nutrition & Wellness Tracker
 
-An AI-powered food recognition and personal nutrition tracking app built with Python, Streamlit, Gemini Vision, Pandas, Plotly and SQLite.
+**NutriVision AI** is an AI-powered nutrition tracking and wellness analytics application designed to help users understand their eating habits, monitor daily nutritional intake, and develop healthier lifestyle habits.
 
-## Features
-- Food photo analysis with Gemini Vision.
-- Editable estimates for portions, calories, protein, carbs, fat and fiber.
-- Manual food logging from a built-in approximate reference catalog.
-- Daily food diary with delete and CSV export.
-- Water intake tracker with configurable daily target.
-- Customizable calorie and macronutrient goals.
-- Overview dashboard with daily progress.
-- Nutrition analytics with calorie and macronutrient charts.
-- AI meal ideas based on ingredients entered by the user.
-- Local SQLite storage.
+Built using Python, Streamlit, Google's Gemini API, SQLite, and Plotly, the application combines AI-powered food analysis with interactive nutrition tracking and data visualization.
 
-## Requirements
-- Python 3.10+
-- Internet connection for Gemini features
-- Gemini API key for photo analysis and AI meal ideas (manual logging, diary, water tracker and charts work without it)
+## ✨ Features
 
-## Setup (Windows / PyCharm)
-1. Extract the ZIP and open the `NutriVision_AI` folder in PyCharm.
-2. Open the terminal in the project folder.
-3. Create a virtual environment:
+### 1. 🤖 AI-Powered Food Analysis
+- Analyze food using AI-powered image analysis.
+- Generate nutritional insights about food items.
+- Understand the nutritional composition of meals.
+- Make more informed food choices.
 
-```powershell
-py -m venv .venv
-```
+### 2. 🍽️ Food Diary & Meal Tracking
+- Record daily food consumption.
+- Maintain meal history.
+- Track nutritional intake across meals.
+- Keep food records organized.
 
-4. Activate it:
+### 3. 🔥 Calorie Tracking
+- Monitor daily calorie consumption.
+- Set personal calorie targets.
+- Compare actual intake against daily goals.
+- Understand daily calorie progress.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+### 4. 💪 Macronutrient Tracking
+- Monitor protein, carbohydrates, and fats.
+- Understand daily macronutrient consumption.
+- Track nutritional progress.
 
-If PowerShell blocks activation, use Command Prompt:
+### 5. 💧 Hydration Tracker
+- Record daily water consumption.
+- Set personal hydration goals.
+- Monitor water intake progress.
 
-```cmd
-.venv\Scripts\activate.bat
-```
+### 6. 📊 Nutrition Analytics Dashboard
+- Visualize nutrition-related information.
+- Monitor calorie and nutrient trends.
+- Explore food consumption patterns.
+- View progress through interactive charts.
 
-5. Install dependencies:
+### 7. 🎯 Personal Goals
+- Configure personal nutrition targets.
+- Set daily calorie and hydration goals.
+- Monitor progress against selected targets.
 
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+### 8. 🗄️ Database Management
+- Store meal and tracking records using SQLite.
+- Maintain nutrition history.
+- Retrieve previously recorded information.
 
-6. Get a Gemini API key from https://aistudio.google.com/app/apikey.
-7. Copy `.env.example` to `.env`, then set:
+## 🛠️ Tech Stack
 
-```env
-GEMINI_API_KEY=your_actual_api_key
-```
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| Google Gemini API | AI-powered food analysis |
+| SQLite | Database management |
+| Pandas | Data manipulation and processing |
+| Plotly | Interactive data visualization |
+| Pillow (PIL) | Image processing |
 
-Never upload `.env` to GitHub. The `.gitignore` file excludes it.
+## 🏗️ Application Workflow
 
-8. Start the application:
+1. User uploads a food image or enters meal information.
+2. Gemini API processes food-related information.
+3. Nutrition information is presented to the user.
+4. Users record meals and track daily intake.
+5. SQLite stores relevant tracking information.
+6. Streamlit dashboard displays nutrition analytics and progress.
 
-```powershell
-python -m streamlit run app.py
-```
-
-Open the local URL shown in the terminal, usually `http://localhost:8501`.
-
-## Pages
-- **Overview:** Today's logged calories, protein, water and meal count.
-- **Analyze a Meal:** Upload a photo for AI analysis or use manual food entry. Review estimates before saving.
-- **Food Diary:** View and delete meal records; export a day's diary as CSV.
-- **Water Tracker:** Add water entries and track progress against your target.
-- **Nutrition Analytics:** View trends over a selected date range and export daily summaries.
-- **AI Meal Ideas:** Generate meal suggestions from ingredients using Gemini.
-- **Goals & Settings:** Configure personal tracking targets.
-
-## Project structure
+## 📂 Project Structure
 
 ```text
 NutriVision_AI/
+│
 ├── app.py
-├── nutrition.py
 ├── database.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
+│
+├── assets/
+│
+└── other project modules/
 ```
 
-The database `nutrivision.db` is created automatically on first run.
+*The structure above is illustrative. Actual files and folders depend on the project implementation.*
 
-## How the AI flow works
-1. User uploads a food image.
-2. Gemini Vision returns candidate food labels and approximate serving nutrition in JSON.
-3. User reviews and edits the estimates.
-4. The meal is saved to SQLite.
-5. Pandas aggregates diary entries and Plotly visualizes trends.
+## ⚙️ Installation & Setup
 
-## Accuracy, safety and privacy
-- Image-based food recognition, portion size and nutrient values are estimates, not measurements. Photos cannot reliably reveal exact weight, cooking oil, recipe, hidden ingredients or sauces.
-- The built-in food catalog contains generic approximate reference values; recipes and brands vary.
-- User-configured goals are tracking preferences, not medical prescriptions.
-- This is an educational food-awareness tool, not a clinical nutrition product. Do not rely on it for allergy safety or disease-specific diet decisions.
-- Uploaded images are sent to the Gemini service only when photo analysis is requested. Images are not saved by this application. Review Google's current API privacy terms.
-- Meal and water records are stored locally in `nutrivision.db`.
+### Step 1: Clone the repository
 
-## Skills demonstrated
-Python, computer vision / multimodal AI integration, prompt engineering, structured JSON output, Pandas, Plotly, SQLite, Streamlit, API integration and data analytics.
+```bash
+git clone https://github.com/simidubey29/NutriVisionAI.git
+```
 
-## Resume description
-**NutriVision AI – AI-Powered Food Recognition & Nutrition Tracker**
-- Developed a Streamlit application integrating Gemini Vision to identify food items from uploaded images and estimate nutritional information.
-- Implemented editable meal logging, hydration tracking, configurable nutrition goals and SQLite persistence.
-- Built interactive nutrition analytics and CSV exports using Pandas and Plotly.
-- Added ingredient-based AI meal idea generation using Gemini.
+### Step 2: Navigate to the project directory
+
+```bash
+cd NutriVisionAI
+```
+
+### Step 3: Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 4: Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5: Configure Gemini API
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+Never share or commit your actual API key.
+
+### Step 6: Run the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal.
+
+## 🎯 Project Objectives
+
+- Make nutrition tracking easier and more accessible.
+- Use artificial intelligence to provide food-related insights.
+- Help users understand their eating habits.
+- Encourage awareness of calorie and nutrient consumption.
+- Combine AI, data processing, database management, and visualization in one application.
+
+## 🚀 Future Improvements
+
+- Advanced food recognition and portion estimation.
+- More detailed nutritional reports.
+- Weekly and monthly nutrition comparisons.
+- Personalized meal recommendations.
+- Exportable nutrition reports.
+- Enhanced mobile-friendly interface.
+
+## ⚠️ Disclaimer
+
+Nutritional values generated through AI are estimates and may not always be accurate. They should not be considered medically verified information or a replacement for professional dietary advice.
+
+## 👩‍💻 Developer
+
+**Simi Dubey**
+
+- GitHub: [@simidubey29](https://github.com/simidubey29)
+- Project: [NutriVision AI](https://github.com/simidubey29/NutriVisionAI)
+
+---
+
+**NutriVision AI – Discover Your Food. Understand Your Nutrition. Build Healthier Habits.** 🥗
